@@ -9,13 +9,15 @@ Return ONLY a JSON object, no prose, matching exactly:
  "metal": "k10" | "silver" | "unknown",
  "color": "yellow" | "white" | "rose",
  "stones": "si" | "vs" | "vvs" | "labvvs" | "moissanite" | null,
+ "setting": "pave" | "micro" | "invisible" | "bezel" | "halfbezel" | "flush" | "prong" | "sharedprong" | "galaxy" | "honeycomb" | "zigzag",
  "fangs": true | false,
  "custom": true | false,
  "customNotes": "short text",
  "summary": "one short sentence describing the piece",
  "confidence": 0.0-1.0
 }
-Values for "top"/"bottom": null (tooth not covered) | "polished" (smooth shiny metal) | "cut" (diamond-cut: grooved, faceted or patterned metal) | "open" (metal frame/outline with the natural tooth showing in the middle) | "iced" (tooth fully covered in set stones).
+Values for "top"/"bottom": null (tooth not covered) | "polished" (smooth shiny metal) | "cut" (diamond-cut: grooved, faceted or patterned metal) | "dust" (diamond-dust: finely textured glittery metal, no stones) | "open" (metal frame/outline with the natural tooth showing in the middle) | "iced" (tooth fully covered in set stones).
+"setting" (how the stones on iced teeth are set): "pave" (small round stones packed close, tiny beads) | "micro" (micro-pave, very small stones) | "invisible" (square stones edge to edge, no metal visible) | "bezel" (each stone in its own metal rim) | "halfbezel" (rim on two sides) | "flush" (few stones sunk level into polished metal) | "prong" (round stones held by visible claws) | "sharedprong" (stones sharing claws, little metal) | "galaxy" (mixed big and small stones) | "honeycomb" (hexagon cells with metal walls) | "zigzag" (baguettes in chevron rows).
 Values for "gems": null | "ruby" (red) | "sapphire" (blue) | "emerald" (green) | "pink" (pink/purple) | "opal" (white/iridescent/multicolour). Use a gem only for a distinct coloured stone set into a tooth, not for clear diamonds.
 Rules:
 - Grills usually cover 6 or 8 teeth per arch; map what you see to the 8 slots, centred. If 10 are visible ignore the outermost.
@@ -26,7 +28,7 @@ Rules:
 - Use the customer's text when it is more specific than the photo (e.g. stone grade, metal). If there is only text, build the design from the text.
 - If something is not visible, choose the most likely value and lower "confidence".`;
 
-const ALLOWED = { fin:[null,'polished','cut','open','iced'], gem:[null,'ruby','sapphire','emerald','pink','opal'] };
+const ALLOWED = { fin:[null,'polished','cut','open','iced','dust'], gem:[null,'ruby','sapphire','emerald','pink','opal'] };
 function clean(d){
   const arr=(a,ok)=>Array.from({length:8},(_,i)=>ok.includes(a&&a[i]!==undefined?a[i]:null)?(a?a[i]:null):null);
   return {
@@ -35,6 +37,7 @@ function clean(d){
     metal:['k10','silver','unknown'].includes(d.metal)?d.metal:'unknown',
     color:['yellow','white','rose'].includes(d.color)?d.color:'yellow',
     stones:['si','vs','vvs','labvvs','moissanite'].includes(d.stones)?d.stones:null,
+    setting:['pave','micro','invisible','bezel','halfbezel','flush','prong','sharedprong','galaxy','honeycomb','zigzag'].includes(d.setting)?d.setting:'pave',
     fangs:!!d.fangs, custom:!!d.custom,
     customNotes:String(d.customNotes||'').slice(0,300), summary:String(d.summary||'').slice(0,200),
     confidence:Math.max(0,Math.min(1,Number(d.confidence)||0))

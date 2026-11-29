@@ -176,6 +176,8 @@ ul{list-style:none}img,svg{display:block}
 .sw.cut{background:repeating-linear-gradient(60deg,#f6dc8a 0 3px,#b8862a 3px 6px)}
 .sw.open{background:radial-gradient(circle,#f4ecda 0 38%,#d7ab45 40% 100%)}
 .sw.iced{background:radial-gradient(circle at 30% 30%,#fff 0 18%,transparent 20%),radial-gradient(circle at 70% 65%,#fff 0 16%,transparent 18%),radial-gradient(circle at 35% 75%,#eef3f9 0 12%,transparent 14%),#9aa6b6}
+.sw.dust{background:radial-gradient(circle at 30% 30%,#fff 0 6%,transparent 8%),radial-gradient(circle at 65% 55%,#fff 0 5%,transparent 7%),radial-gradient(circle at 40% 75%,#fff8 0 5%,transparent 7%),linear-gradient(135deg,#f6dc8a,#c99a3a)}
+.setc{padding-left:.4rem}.setc svg{flex:none;border-radius:5px}
 .sw.erase{background:#f4ecda;color:#8a7a5c;font-size:.8rem}
 .mouth{position:relative;width:100%;aspect-ratio:800/540;border-radius:1.25rem;background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.07),transparent 70%)}
 .mouth svg{width:100%;height:100%;user-select:none;-webkit-user-select:none}
@@ -434,6 +436,18 @@ textarea.fc{resize:none}.fc[readonly]{font-size:.8rem;color:rgba(17,17,17,.7)}
 .dthumbs button{position:absolute;top:-.4rem;right:-.4rem;width:1.6rem;height:1.6rem;border-radius:9999px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.6rem}
 .dnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-top:1.5rem}
 .dnote{font-size:.875rem;color:rgba(17,17,17,.6);background:#fff;border-radius:1rem;padding:.8rem 1rem;margin-bottom:1.25rem;border-left:3px solid var(--accent)}
+.sguide{padding-block:2.5rem 5rem}@media(min-width:1024px){.sguide{padding-bottom:7rem}}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}@media(min-width:640px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sc{display:flex;flex-direction:column;border-radius:1.5rem;background:var(--surface);overflow:hidden;--y:28px}
+.sc .ph{position:relative;aspect-ratio:16/10;background:#0e0e0e}.sc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .ph .ld{position:absolute;inset:0;display:grid;place-items:center;font-size:.75rem;color:rgba(255,255,255,.4)}
+.sc .bd2{padding:1.1rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.sc h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:.5rem}
+.sc p{font-size:.875rem;color:rgba(17,17,17,.65)}
+.sc .sketch{width:100%;height:auto;color:#111;background:#fff;border-radius:.9rem;padding:.25rem .4rem}
+.sc .tg2{display:flex;flex-wrap:wrap;gap:.35rem}.sc .tg2 span{font-size:.7rem;font-weight:500;padding:.25rem .6rem;border-radius:9999px;background:#fff;color:rgba(17,17,17,.7)}
+.sc .use{margin-top:auto;align-self:flex-start}
+.sub{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;margin:3.5rem 0 .5rem}
 .adslot{margin:2rem auto 0;width:100%;max-width:61rem;min-height:5.5rem;display:grid;place-items:center;border:1px dashed rgba(17,17,17,.18);border-radius:1rem;font-size:.75rem;color:rgba(17,17,17,.4);text-align:center}
 .adslot.dark{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.4);margin-top:.5rem;min-height:4rem}
 .adslot.live{border:0;min-height:0;display:block}.adslot:empty{display:none}
@@ -562,6 +576,7 @@ textarea.fc{resize:none}.fc[readonly]{font-size:.8rem;color:rgba(17,17,17,.7)}
    <div class="grp"><div class="gl">Metal <em>price per tooth</em></div><div class="chips" id="metals"></div></div>
    <div class="grp"><div class="gl">Colour <em id="colorNote"></em></div><div class="chips" id="colors"></div></div>
    <div class="grp"><div class="gl">Diamonds <em id="diaNote">price per iced tooth</em></div><div class="dias" id="dias"></div></div>
+   <div class="grp"><div class="gl">Stone setting <em id="setNote"><a href="#settings" data-go="settings" style="text-decoration:underline">see the guide</a></em></div><div class="chips" id="sets"></div></div>
    <div class="grp"><div class="gl">Gem accents <em>+<span id="gemP"></span> each · use the Gem brush</em></div><div class="chips" id="gems"></div></div>
    <div class="grp"><div class="gl">Extras</div><div class="sws" id="extras"></div></div>
    <div class="price">
@@ -572,7 +587,7 @@ textarea.fc{resize:none}.fc[readonly]{font-size:.8rem;color:rgba(17,17,17,.7)}
      <button class="small-b" id="tryB" type="button">Try it on</button><button class="small-b" id="copyB" type="button">Copy summary</button>
     </div>
    </div>
-   <p class="note">Sample prices for illustration. Your design is saved in this browser.</p>
+   <p class="note">Starting prices per tooth. Final price is confirmed after we see your mold. Your design is saved in this browser.</p>
   </aside>
  </div>
 </div></section>
@@ -625,8 +640,17 @@ textarea.fc{resize:none}.fc[readonly]{font-size:.8rem;color:rgba(17,17,17,.7)}
 
 <section id="finishes" class="sec"><div class="shell fin">
  <span class="eyebrow box rv">Finishes</span>
- <h2 class="h2 lr" data-d="120"><span class="l"><span>Four ways to shine</span></span></h2>
+ <h2 class="h2 lr" data-d="120"><span class="l"><span>Five ways to shine</span></span></h2>
  <ul class="cards" id="cards"></ul>
+</div></section>
+
+<section id="settings" class="sec"><div class="shell sguide">
+ <div class="bhead"><div><span class="eyebrow box rv">Settings guide</span><h2 class="h2 lr" data-d="120"><span class="l"><span>How your stones are set</span></span></h2></div>
+  <p class="lede rv">The setting is how each stone is held in the metal. It changes the look, the sparkle and how well the piece stands up to daily wear. Each card shows a close-up and a side view.</p></div>
+ <ul class="sgrid" id="sgrid"></ul>
+ <h3 class="sub rv">Often confused with settings</h3>
+ <p class="lede rv" style="margin-bottom:1.25rem">These are finishes and coverage styles, not ways of holding stones. You can pair them with any setting.</p>
+ <ul class="sgrid" id="sgrid2"></ul>
 </div></section>
 
 <section id="process" class="sec"><div class="shell proc">
@@ -750,7 +774,22 @@ const PRICES = {
     silver:{label:'Sterling silver',short:'Silver',per:60,colors:['white']},      // plain metal, per tooth (minimum)
     k10:{label:'10K gold',short:'10K gold',per:130,colors:['yellow','white','rose']}  // plain metal, per tooth (minimum)
   },
-  finishes: { polished:{label:'Polished',add:0,desc:'Mirror-smooth metal. The classic, clean shine.'}, cut:{label:'Diamond-cut',add:0,desc:'Faceted grooves cut by hand so every angle flashes.'}, open:{label:'Open face',add:0,desc:'A metal frame around the tooth, so your smile shows through.'}, iced:{label:'Iced',add:0,desc:'Fully set with stones, edge to edge. Maximum shine.'} },
+  finishes: { polished:{label:'Polished',add:0,desc:'Mirror-smooth metal. The classic, clean shine.'}, cut:{label:'Diamond-cut',add:0,desc:'Faceted grooves cut by hand so every angle flashes.'}, open:{label:'Open face',add:0,desc:'A metal frame around the tooth, so your smile shows through.'}, iced:{label:'Iced',add:0,desc:'Fully set with stones, edge to edge. Maximum shine.'},
+    dust:{label:'Diamond-dust',add:0,desc:'Finely textured metal that glitters like crushed ice. Sparkle with no stones.'} },
+  // Stone settings for iced teeth. add = extra shop price per iced tooth (the website fee is added on top). Set these to your labour prices.
+  settings: {
+    pave:{label:'Pavé',add:0,desc:'Small round diamonds packed close together, held by tiny metal beads. Lots of sparkle for the price.',tags:['Classic','High sparkle']},
+    micro:{label:'Micro-pavé',add:0,desc:'Pavé with even smaller stones, for finer detail and a smoother sheet of light.',tags:['Fine detail','High sparkle']},
+    invisible:{label:'Invisible',add:0,desc:'Square stones sit edge to edge with the metal hidden underneath, so the tooth reads as one seamless field of diamond. The most labour-intensive setting.',tags:['Seamless','Most labour']},
+    bezel:{label:'Bezel',add:0,desc:'Each stone sits in its own metal rim. Strong edge protection and a clean, structured look.',tags:['Most protective','Structured']},
+    halfbezel:{label:'Half-bezel',add:0,desc:'A metal rim on two sides only. Still protective, but more of each stone is open to the light.',tags:['Protective','More sparkle']},
+    flush:{label:'Flush',add:0,desc:'Stones sink level with polished metal so nothing sticks out. Built for everyday wear.',tags:['Everyday wear','Low profile']},
+    prong:{label:'Prong',add:0,desc:'Small metal claws hold each stone, letting light in from the sides for extra fire.',tags:['Max light','Classic jewellery']},
+    sharedprong:{label:'Shared prong',add:0,desc:'Neighbouring stones share the same claws, so less metal shows between stones.',tags:['Less metal','High sparkle']},
+    galaxy:{label:'Galaxy',add:0,desc:'Larger anchor stones with small stones filling the gaps. A dense, busy field instead of a neat grid.',tags:['Mixed sizes','More labour']},
+    honeycomb:{label:'Honeycomb',add:0,desc:'Stones in a repeating hexagon cell pattern with fine metal walls. Geometric and uniform.',tags:['Geometric','Uniform']},
+    zigzag:{label:'Zigzag',add:0,desc:'Baguette stones in staggered chevron rows, for movement as the light changes.',tags:['Baguettes','Movement']}
+  },
   diamonds: {
     si:{label:'Natural SI',short:'SI',group:'Natural'},
     vs:{label:'Natural VS',short:'VS',group:'Natural'},
@@ -870,7 +909,7 @@ uniform vec4 tA[16];uniform vec4 tB[16];uniform vec4 tC[16];
 uniform float bT[9];uniform float bB[9];
 uniform float uK,uGT,uGB,uBZ,uXT,uXB;
 uniform vec3 uMetal;uniform vec3 uGem[6];
-uniform float uHover;uniform int uPick;uniform vec2 uPickPx;
+uniform float uHover;uniform int uPick;uniform vec2 uPickPx;uniform float uSet;
 uniform vec3 uBg0,uBg1;uniform float uLight;uniform float uTry;
 const vec3 L1=vec3(0.,.749,.663);const vec3 L2=vec3(-.796,.1,.597);const vec3 L3=vec3(.751,0.,.66);
 float h12(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
@@ -950,6 +989,35 @@ vec3 diamond(vec3 n,vec3 V,float hs,float sec,vec3 tint){
 vec3 aces(vec3 c){float x=min(c.r,min(c.g,c.b));float off=x<.08?x-6.25*x*x:.04;c-=off;float pk=max(c.r,max(c.g,c.b));const float sc=.76;
  if(pk<sc)return clamp(c,0.,1.);const float d=1.-sc;float np=1.-d*d/(pk+d-sc);c*=np/pk;float g=1.-1./(.15*(pk-np)+1.);return clamp(mix(c,vec3(np),g),0.,1.);}
 vec3 toSRGB(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+vec2 hexG(vec2 uv,out vec2 cid){vec2 sz=vec2(1.,1.7320508);vec2 a=mod(uv,sz)-sz*.5;vec2 b=mod(uv-sz*.5,sz)-sz*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;cid=uv-g;return g;}
+void brilliant(vec2 g,float rr,out vec2 tl,out float sec){float an=atan(g.y,g.x);sec=floor(an/.7854+.5);vec2 fd=vec2(cos(sec*.7854),sin(sec*.7854));tl=rr<.42?vec2(0.):fd*mix(.3,.85,(rr-.42)/.58);}
+// stone settings: 1 pave 2 micro-pave 3 invisible 4 bezel 5 half-bezel 6 flush 7 prong 8 shared prong 9 galaxy 10 honeycomb 11 zigzag
+void setting(vec2 q,float fi,inout int mode,inout vec2 tl,inout float hs,inout float sec,inout vec3 tint,inout float o){
+ int S=int(uSet+.5);vec2 cid;
+ if(S==3){vec2 uv=q/.1;vec2 g=fract(uv)-.5;cid=floor(uv);float m=max(abs(g.x),abs(g.y));
+  if(m<.475){mode=2;hs=h12(cid+fi*7.);vec2 ax=abs(g.x)>abs(g.y)?vec2(sign(g.x),0.):vec2(0.,sign(g.y));tl=m<.16?vec2(0.):ax*mix(.25,.75,(m-.16)/.31);sec=dot(ax,vec2(1.,2.))+3.;tint=vec3(.92+.08*hs);}
+  else{o*=.3;}return;}
+ if(S==9){vec2 cA;vec2 gA=hexG(q/.24+vec2(.3,.1),cA);float ra=length(gA)/.4;
+  if(ra<1.){mode=2;hs=h12(cA+fi*3.);brilliant(gA,ra,tl,sec);tint=vec3(smoothstep(1.,.9,ra)*.85+.15);return;}
+  vec2 g=hexG(q/.052,cid);float rr=length(g)/.5;if(rr<1.){mode=2;hs=h12(cid+fi*7.);brilliant(g,rr,tl,sec);tint=vec3(.8);}else{o*=.6;tl=normalize(g+1e-5)*.3;}return;}
+ if(S==10){vec2 g=hexG(q.yx/.13,cid);g=g.yx;vec2 a=abs(g);float hd=max(a.x*.866+a.y*.5,a.y)/.5;
+  if(hd<.8){mode=2;hs=h12(cid+fi*7.);brilliant(g,hd,tl,sec);tint=vec3(smoothstep(.8,.7,hd)*.8+.2);}else{tl=normalize(g+1e-5)*(hd-.9)*-2.;}return;}
+ if(S==11){float rw=.11,row=floor(q.y/rw);float an=mod(row,2.)<1.?.6:-.6;float u=q.x/.075;vec2 g=vec2(fract(u)-.5,(q.y-(row+.5)*rw)/.075);
+  vec2 r=mat2(cos(an),-sin(an),sin(an),cos(an))*g;if(abs(r.x)<.3&&abs(r.y)<.66){mode=2;hs=h12(vec2(floor(u),row)+fi*5.);vec2 e=vec2(abs(r.x)/.3,abs(r.y)/.66);
+   vec2 ax=e.x>e.y?vec2(sign(r.x),0.):vec2(0.,sign(r.y));float m=max(e.x,e.y);tl=m<.55?vec2(0.):ax*.6;tl=mat2(cos(-an),-sin(-an),sin(-an),cos(-an))*tl;sec=ax.x*2.+ax.y+4.;}
+  else{o*=.55;}return;}
+ if(S==8){vec2 uv=q/.12;vec2 g=fract(uv)-.5;cid=floor(uv);float rr=length(g)/.5;vec2 cr=abs(g)-.5;float dc=length(cr);
+  if(dc<.2){tl=normalize(g+1e-5)*(.2-dc)*-4.;return;}if(rr<.88){mode=2;hs=h12(cid+fi*7.);brilliant(g,rr/.88,tl,sec);}else{o*=.45;}return;}
+ if(S==7){vec2 g=hexG(q/.15,cid);float rr=length(g)/.5;float an=atan(g.y,g.x);float pa=floor((an-.7854)/1.5708+.5)*1.5708+.7854;vec2 pp=vec2(cos(pa),sin(pa))*.42;float dp=length(g-pp)/.5;
+  if(dp<.16){tl=normalize(g-pp+1e-5)*.7;return;}if(rr<.78){mode=2;hs=h12(cid+fi*7.);brilliant(g,rr/.78,tl,sec);}else{o*=.5;}return;}
+ if(S==6){vec2 uv=q/.2;float rw=floor(uv.y);uv.x+=mod(rw,2.)*.5;vec2 g=fract(uv)-.5;cid=floor(uv);float rr=length(g)/.5;
+  if(rr<.3){mode=2;hs=h12(cid+fi*7.);brilliant(g,rr/.3,tl,sec);}else if(rr<.36){o*=.35;tl=normalize(g+1e-5)*-.4;}return;}
+ if(S==4||S==5){vec2 g=hexG(q/.17,cid);float rr=length(g)/.5;bool side=abs(g.x)>abs(g.y)*.8;
+  if(rr<.62){mode=2;hs=h12(cid+fi*7.);brilliant(g,rr/.62,tl,sec);}
+  else if(rr<.84&&(S==4||side)){float k=(rr-.73)/.11;tl=normalize(g+1e-5)*k*.8;}
+  else{o*=S==4?.85:.7;}return;}
+ float cell=S==2?.068:.105;vec2 g=hexG(q/cell,cid);float rr=length(g)/.48;
+ if(rr<1.){mode=2;hs=h12(cid+fi*7.);brilliant(g,rr,tl,sec);tint=vec3(smoothstep(1.,.86,rr)*.85+.15);}else{tl=normalize(g+1e-5)*.3;o*=.8;}}
 float gStone=0.;
 vec3 shade(vec3 p,vec3 rd,float idf){
  gStone=0.;vec3 n=nrm(p);vec3 V=-rd;float o=occ(p,n);vec3 sc=vec3(.84,.78,.66)*.36;float sh=mix(.35,1.,sshadow(p+n*.012,L1,9.));
@@ -964,11 +1032,8 @@ vec3 shade(vec3 p,vec3 rd,float idf){
    float f=fract(dot(q.xy,dir)/.075)-.5;tl=dir*sign(f)*.55;}
   if(fin>2.5&&fin<3.5){vec2 w=vec2(q.x/(hw*.62),(q.y-h*.47)/(h*.36));float se=pow(abs(w.x),4.)+pow(abs(w.y),4.);
    if(se<1.)mode=1;else if(se<1.35){vec2 g=normalize(vec2(sign(w.x)*pow(abs(w.x),3.),sign(w.y)*pow(abs(w.y),3.))+1e-5);tl=-g*.6*(1.-(se-1.)/.35);}}
-  if(fin>3.5&&abs(q.x)<hw*.84&&q.y<h*.93){vec2 uv=q.xy/.105;vec2 sz=vec2(1.,1.7320508);
-   vec2 a=mod(uv,sz)-sz*.5;vec2 b=mod(uv-sz*.5,sz)-sz*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;vec2 cid=uv-g;float rr=length(g)/.48;
-   if(rr<1.){mode=2;hs=h12(cid+float(i)*7.);float an=atan(g.y,g.x);sec=floor(an/.7854+.5);vec2 fd=vec2(cos(sec*.7854),sin(sec*.7854));
-    tl=rr<.42?vec2(0.):fd*mix(.3,.85,(rr-.42)/.58);tint=vec3(smoothstep(1.,.86,rr)*.85+.15);}
-   else{tl=normalize(g+1e-5)*.3;o*=.8;}}
+  if(fin>3.5&&fin<4.5&&dot(n,vec3(s,0.,c))>.4){setting(q.xy,float(i),mode,tl,hs,sec,tint,o);}
+  if(fin>4.5){vec2 dc=floor(q.xy/.016);float r1=h12(dc+float(i)*3.1),r2=h12(dc+17.3);tl=(vec2(r1,r2)-.5)*1.3;}
   if(C.y>.5){vec2 ge=vec2(q.x/(B.x*.27),(q.y-h*.47)/(h*.21));float gr=length(ge);
    if(gr<1.){if(gr>.8){mode=0;tl=normalize(ge+1e-5)*(.9-gr)*4.;}
     else{mode=3;float an=atan(ge.y,ge.x);sec=floor(an/.7854+.5);vec2 fd=vec2(cos(sec*.7854),sin(sec*.7854));tl=gr<.38?vec2(0.):fd*mix(.25,.7,(gr-.38)/.42);}}}
@@ -1000,7 +1065,7 @@ void main(){
 const G3_VERT=`#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const ARCH_K=.075,GUM_T=1.25,GUM_B=-1.2,ARCH_BZ=-.16,TTK=[.85,.8,.62,.7,.7,.62,.8,.85],BTK=[.85,.78,.6,.58,.58,.6,.78,.85];
-const FIN_CODE={polished:1,cut:2,open:3,iced:4},GEM_CODE={ruby:1,sapphire:2,emerald:3,pink:4,opal:5};
+const FIN_CODE={polished:1,cut:2,open:3,iced:4,dust:5},SET_CODE={pave:1,micro:2,invisible:3,bezel:4,halfbezel:5,flush:6,prong:7,sharedprong:8,galaxy:9,honeycomb:10,zigzag:11},GEM_CODE={ruby:1,sapphire:2,emerald:3,pink:4,opal:5};
 const F0C={yellow:{k10:[.97,.8,.5]},rose:{k10:[.96,.72,.62]},white:{silver:[.97,.965,.95],k10:[.8,.81,.82]}}; // linear reflectance: 10K yellow gold, 10K rose gold, sterling silver, rhodium-plated white gold
 const GEMLIN=[0,0,0,.62,0.,.025,.01,.05,.6,0.,.4,.08,.92,.1,.3,.9,.9,.95];
 function archLay(W,gap,bz){const tot=W.reduce((a,b)=>a+b,0)+gap*7;
@@ -1030,7 +1095,7 @@ function makeG3(canvas,preserve,alpha){
   ['top','bottom'].forEach((a,ai)=>{for(let i=0;i<8;i++){const j=ai*8+i,f=st[a][i],fin=f?FIN_CODE[f]:0,fang=!!(ai===0&&st.fangs&&f&&(i===1||i===6));
    B.set([(ai?BW:TW)[i],(ai?BH:TH)[i]*(fang?1.12:1),(ai?BTK:TTK)[i],fang?1:0],j*4);const gk=st.gems&&st.gems[a][i];C.set([fin,gk?GEM_CODE[gk]:0,fin?.028:0,0],j*4)}});
   gl.uniform4fv(u('tB'),B);gl.uniform4fv(u('tC'),C);
-  const m=PRICES.metals[st.metal],col=m.colors.includes(st.color)?st.color:'white';gl.uniform3fv(u('uMetal'),F0C[col][st.metal]||F0C.white.k10)}
+  const m=PRICES.metals[st.metal],col=m.colors.includes(st.color)?st.color:'white';gl.uniform3fv(u('uMetal'),F0C[col][st.metal]||F0C.white.k10);gl.uniform1f(u('uSet'),SET_CODE[st.setting]||1)}
  function setView(v,W,H){const yaw=v.yaw||0,pitch=v.pitch||0,dist=v.dist||10,tg=v.target||[0,-.05,-.3],cp=Math.cos(pitch);
   const pos=[tg[0]+dist*Math.sin(yaw)*cp,tg[1]+dist*Math.sin(pitch),tg[2]+dist*Math.cos(yaw)*cp];
   const nz=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};const f=nz([tg[0]-pos[0],tg[1]-pos[1],tg[2]-pos[2]]);const r=nz([-f[2],0,f[0]]);const up=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
@@ -1167,16 +1232,49 @@ if(!matchMedia('(hover:hover)').matches)$('#hintTxt').textContent='Drag across t
 
 /* ===== builder ===== */
 const FIN_KEYS=Object.keys(PRICES.finishes);
-const blank=()=>({top:Array(8).fill(null),bottom:Array(8).fill(null),gems:{top:Array(8).fill(null),bottom:Array(8).fill(null)},gemColor:'ruby',metal:'k10',color:'yellow',dia:'labvvs',fangs:false,rush:false,custom:false,brush:'polished'});
-let S=blank();try{const sv=JSON.parse(localStorage.getItem('glint-build')||'null');if(sv&&Array.isArray(sv.top))S={...S,...sv};if(!S.gems||!Array.isArray(S.gems.top))S.gems=blank().gems;if(!PRICES.metals[S.metal])S.metal='k10';if(!PRICES.diamonds[S.dia])S.dia=S.dia==='natural'?'vvs':'labvvs'}catch(e){}
+const blank=()=>({top:Array(8).fill(null),bottom:Array(8).fill(null),gems:{top:Array(8).fill(null),bottom:Array(8).fill(null)},gemColor:'ruby',setting:'pave',metal:'k10',color:'yellow',dia:'labvvs',fangs:false,rush:false,custom:false,brush:'polished'});
+let S=blank();try{const sv=JSON.parse(localStorage.getItem('glint-build')||'null');if(sv&&Array.isArray(sv.top))S={...S,...sv};if(!S.gems||!Array.isArray(S.gems.top))S.gems=blank().gems;if(!PRICES.metals[S.metal])S.metal='k10';if(!PRICES.diamonds[S.dia])S.dia=S.dia==='natural'?'vvs':'labvvs';if(!PRICES.settings[S.setting])S.setting='pave'}catch(e){}
 const clearAll=()=>{S.top.fill(null);S.bottom.fill(null);S.gems.top.fill(null);S.gems.bottom.fill(null)};
 const undo=[];const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>60)undo.shift();$('#undoB').disabled=false};
 const mouth=$('#mouth');
 
 $('#brushes').innerHTML=[...FIN_KEYS,'gem','erase'].map(k=>`<button class="br" data-brush="${k}"><span class="sw ${k}">${k==='erase'?icon('i-x'):''}</span>${k==='erase'?'Erase':k==='gem'?'Gem':PRICES.finishes[k].label}</button>`).join('');
+$('#sets').innerHTML=Object.entries(PRICES.settings).map(([k,v])=>`<button class="chip setc" data-set="${k}">${setIcon(k)}${v.label}</button>`).join('');
 $('#gems').innerHTML=Object.entries(GEMS).map(([k,g])=>`<button class="chip" data-gem="${k}"><span class="gdot" style="background:radial-gradient(circle at 35% 30%,${g.c[0]},${g.c[1]} 55%,${g.c[2]})"></span>${g.label}</button>`).join('');$('#gemP').textContent=money(sell(PRICES.gem));
-const PRESETS=[['Top 6',s=>{for(let i=1;i<7;i++)s.top[i]=f(s)}],['Top 8',s=>{s.top.fill(f(s))}],['Top + bottom 8',s=>{s.top.fill(f(s));s.bottom.fill(f(s))}],['Single tooth',s=>{s.top[2]=f(s)}],['Fang set',s=>{s.top[1]=s.top[6]=f(s);s.fangs=true}]];
+const PRESETS=[['Top 6',s=>{for(let i=1;i<7;i++)s.top[i]=f(s)}],['Top 8',s=>{s.top.fill(f(s))}],['Top + bottom 8',s=>{s.top.fill(f(s));s.bottom.fill(f(s))}],['Single tooth',s=>{s.top[2]=f(s)}],['Fang set',s=>{s.top[1]=s.top[6]=f(s);s.fangs=true}],['End caps',s=>{[0,1,6,7].forEach(i=>{s.top[i]=f(s);s.bottom[i]=f(s)})}]];
 function f(s){return (s.brush==='erase'||s.brush==='gem')?'polished':s.brush}
+/* small top-view icons for each setting */
+function setIcon(k){const M='#d9b25a',D='#eef3f8',E='#9aa6b6',c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${D}" stroke="${E}" stroke-width=".6"/>`;let b='';
+ const hex=(st,r)=>{let o='';for(let y=4,row=0;y<=21;y+=st*.87,row++)for(let x=4+(row%2)*st/2;x<=21;x+=st)o+=c(x,y,r);return o};
+ if(k==='pave')b=hex(5,2.2);else if(k==='micro')b=hex(3.4,1.45);
+ else if(k==='invisible'){for(let y=3;y<22;y+=6.3)for(let x=3;x<22;x+=6.3)b+=`<rect x="${x}" y="${y}" width="6" height="6" fill="${D}" stroke="${E}" stroke-width=".5"/>`}
+ else if(k==='bezel'||k==='halfbezel'){for(const [x,y] of [[7,8],[17,8],[12,17]]){b+=k==='bezel'?`<circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="#b8862a" stroke-width="1.6"/>`:`<path d="M${x-4.6},${y-3}a4.6,4.6 0 0 0 0,6M${x+4.6},${y-3}a4.6,4.6 0 0 1 0,6" fill="none" stroke="#b8862a" stroke-width="1.6"/>`;b+=c(x,y,3.3)}}
+ else if(k==='flush'){for(const [x,y] of [[7,7],[18,7],[12.5,13],[7,19],[18,19]])b+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#8a6a2a"/>`+c(x,y,2)}
+ else if(k==='prong'){for(const [x,y] of [[8,8],[17,8],[12.5,17]]){b+=c(x,y,3.6);for(const a of [.785,2.356,3.927,5.498])b+=`<circle cx="${(x+Math.cos(a)*3.9).toFixed(1)}" cy="${(y+Math.sin(a)*3.9).toFixed(1)}" r="1.1" fill="#b8862a"/>`}}
+ else if(k==='sharedprong'){for(const [x,y] of [[7.5,7.5],[17.5,7.5],[7.5,17.5],[17.5,17.5]])b+=c(x,y,4.3);for(const [x,y] of [[12.5,12.5],[12.5,2.6],[12.5,22.4],[2.6,12.5],[22.4,12.5]])b+=`<circle cx="${x}" cy="${y}" r="1.3" fill="#b8862a"/>`}
+ else if(k==='galaxy'){b=c(8,9,4.5)+c(17,16,4)+[[16,5,1.6],[20,8,1.4],[4,16,1.5],[9,18,1.8],[13,21,1.3],[20,21,1.4],[12,13,1.3],[21,12,1.2],[4,4,1.2]].map(a=>c(...a)).join('')}
+ else if(k==='honeycomb'){for(let y=5,row=0;y<=21;y+=6.2,row++)for(let x=5+(row%2)*3.6;x<=21;x+=7.2){const p=[0,1,2,3,4,5].map(i=>{const a=i*1.047+.524;return `${(x+3.2*Math.cos(a)).toFixed(1)},${(y+3.2*Math.sin(a)).toFixed(1)}`}).join(' ');b+=`<polygon points="${p}" fill="${D}" stroke="#b8862a" stroke-width=".9"/>`}}
+ else if(k==='zigzag'){for(let r=0;r<3;r++)for(let x=3;x<23;x+=5)b+=`<rect x="${x}" y="${4+r*7}" width="3" height="6" fill="${D}" stroke="${E}" stroke-width=".5" transform="rotate(${r%2?-34:34} ${x+1.5} ${7+r*7})"/>`}
+ return `<svg viewBox="0 0 25 25" width="22" height="22" aria-hidden="true"><rect width="25" height="25" rx="5" fill="${M}" opacity="${k==='invisible'?'.25':'.9'}"/>${b}</svg>`}
+/* side-view cross-section sketches: how the stone sits in the metal */
+function setSketch(k){const MT='#e0b95c',MS='#a8791f',SF='#eef4fa',SS='#7e8ea3';
+ const stone=(cx,w,y)=>{const t=w*.52,cr=w*.18,pv=w*.5;return `<path d="M${cx-t/2},${y-cr} L${cx+t/2},${y-cr} L${cx+w/2},${y} L${cx},${y+pv} L${cx-w/2},${y} Z" fill="${SF}" stroke="${SS}" stroke-width="1.1" stroke-linejoin="round"/><path d="M${cx-w/2},${y}H${cx+w/2}M${cx-t/2},${y-cr}L${cx-w*.18},${y}M${cx+t/2},${y-cr}L${cx+w*.18},${y}" stroke="${SS}" stroke-width=".7" fill="none"/>`};
+ const sq=(cx,w,y)=>`<path d="M${cx-w/2+3},${y-6}H${cx+w/2-3}L${cx+w/2},${y}L${cx+w/2-5},${y+w*.42}H${cx-w/2+5}L${cx-w/2},${y}Z" fill="${SF}" stroke="${SS}" stroke-width="1.1" stroke-linejoin="round"/><path d="M${cx-w/2},${y}H${cx+w/2}" stroke="${SS}" stroke-width=".7"/>`;
+ const base=(top=56)=>`<path d="M8,${top}H192V84H8Z" fill="${MT}" stroke="${MS}" stroke-width="1.2"/>`;
+ const bead=(x,y,r=3.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${MT}" stroke="${MS}" stroke-width="1"/>`;
+ let o='';
+ if(k==='pave'){o=base();for(let i=0;i<6;i++){const x=27+i*29;o+=stone(x,24,52)}for(let i=0;i<7;i++)o+=bead(12.5+i*29,49)}
+ else if(k==='micro'){o=base();for(let i=0;i<10;i++){const x=19+i*18;o+=stone(x,15,53)}for(let i=0;i<11;i++)o+=bead(10+i*18,51,2.1)}
+ else if(k==='invisible'){o=base(60)+`<path d="M8,60H192" stroke="${MS}" stroke-dasharray="3 3" stroke-width="1"/>`;for(let i=0;i<7;i++)o+=sq(20+i*26.5,26.5,52)}
+ else if(k==='bezel'){o=base();for(let i=0;i<4;i++){const x=34+i*44;o+=stone(x,28,50)+`<path d="M${x-19},56V44h5V56M${x+14},56V44h5V56" fill="${MT}" stroke="${MS}" stroke-width="1"/>`}}
+ else if(k==='halfbezel'){o=base();for(let i=0;i<4;i++){const x=34+i*44;o+=stone(x,28,50)+`<path d="M${x-19},56V46h5V56" fill="${MT}" stroke="${MS}" stroke-width="1"/>`}}
+ else if(k==='flush'){o=`<path d="M8,44H192V84H8Z" fill="${MT}" stroke="${MS}" stroke-width="1.2"/>`;for(let i=0;i<4;i++){const x=40+i*40;o+=stone(x,20,48).replace(/fill="#eef4fa"/,'fill="#eef4fa"')}}
+ else if(k==='prong'){o=base();for(let i=0;i<4;i++){const x=34+i*44;o+=stone(x,28,42)+`<path d="M${x-15},56V40q0-4,4-3M${x+15},56V40q0-4,-4-3" stroke="${MS}" stroke-width="3" fill="none" stroke-linecap="round"/>`}}
+ else if(k==='sharedprong'){o=base();for(let i=0;i<5;i++){const x=30+i*35;o+=stone(x,30,44)}for(let i=0;i<6;i++){const x=12.5+i*35;o+=`<path d="M${x},56V40q-3-4,-6-2M${x},40q3-4,6-2" stroke="${MS}" stroke-width="3" fill="none" stroke-linecap="round"/>`}}
+ else if(k==='galaxy'){o=base();const sz=[30,13,13,24,13,30,13];let x=22;sz.forEach(w=>{o+=stone(x+w/2,w,52);x+=w+5})}
+ else if(k==='honeycomb'){o=base(50);for(let i=0;i<6;i++){const x=27+i*29;o+=stone(x,22,49)+`<rect x="${x+11}" y="42" width="7" height="10" fill="${MT}" stroke="${MS}"/>`}o+=`<rect x="8" y="42" width="7" height="10" fill="${MT}" stroke="${MS}"/>`}
+ else if(k==='zigzag'){o=base();for(let i=0;i<7;i++){const x=22+i*26;o+=`<g transform="rotate(${i%2?-18:18} ${x} 46)"><rect x="${x-6}" y="34" width="12" height="22" rx="1" fill="${SF}" stroke="${SS}" stroke-width="1.1"/><path d="M${x-3},37V53M${x+3},37V53" stroke="${SS}" stroke-width=".6"/></g>`}}
+ return `<svg viewBox="0 0 200 92" class="sketch" role="img" aria-label="Side view of a ${(PRICES.settings[k]||{}).label} setting"><text x="8" y="14" font-size="9" fill="currentColor" opacity=".55">Side view</text>${o}<text x="186" y="80" font-size="8" fill="#6b5216" text-anchor="end">metal</text></svg>`}
 $('#presets').innerHTML=PRESETS.map(([l],i)=>`<button class="chip" data-preset="${i}">${l}</button>`).join('');
 $('#metals').innerHTML=Object.entries(PRICES.metals).map(([k,m])=>`<button class="chip" data-metal="${k}">${m.short}<small>${money(sell(m.per))}</small></button>`).join('');
 $('#colors').innerHTML=Object.entries(COLORS).map(([k,c])=>`<button class="chip" data-color="${k}"><span class="dot" style="background:${c.c}"></span>${c.label}</button>`).join('');
@@ -1184,9 +1282,9 @@ $('#dias').innerHTML=['Natural','Lab'].map(gp=>`<div class="dgrp"><span class="d
 $('#extras').innerHTML=`<button class="swr" role="switch" data-x="fangs"><span>Fangs on top canines<small>+${money(sell(PRICES.fang))} per fang</small></span><span class="trk"></span></button><button class="swr" role="switch" data-x="custom"><span>Custom design<small>Letters, hearts, snakes and more · quoted after review</small></span><span class="trk"></span></button><button class="swr" role="switch" data-x="rush"><span>Rush order<small>+${money(sell(PRICES.rush))} · ready in ${PRICES.rushTurnaround}</small></span><span class="trk"></span></button>`;
 
 function calc(st=S){const m=PRICES.metals[st.metal];const g={};let n=0,sum=0,fangs=0,gems=0;
- let quoted=false;['top','bottom'].forEach(a=>st[a].forEach((fn,i)=>{if(!fn)return;n++;const p=sell(fn==='iced'?((PRICES.iced[st.metal]||{})[st.dia]??null):m.per+PRICES.finishes[fn].add);
+ let quoted=false;['top','bottom'].forEach(a=>st[a].forEach((fn,i)=>{if(!fn)return;n++;const ib=(PRICES.iced[st.metal]||{})[st.dia];const p=sell(fn==='iced'?(ib==null?null:ib+((PRICES.settings[st.setting]||{}).add||0)):m.per+PRICES.finishes[fn].add);
   g[fn]=g[fn]||{c:0,s:0,q:false};g[fn].c++;if(p==null){g[fn].q=true;quoted=true}else{g[fn].s+=p;sum+=p}if(a==='top'&&st.fangs&&(i===1||i===6))fangs++;if(st.gems[a][i])gems++}));
- const lines=FIN_KEYS.filter(k=>g[k]).map(k=>[`${g[k].c} × ${PRICES.finishes[k].label}${k==='iced'?' ('+PRICES.diamonds[st.dia].label.toLowerCase()+')':''}`,g[k].q?'Quoted':g[k].s]);
+ const lines=FIN_KEYS.filter(k=>g[k]).map(k=>[`${g[k].c} × ${PRICES.finishes[k].label}${k==='iced'?' ('+PRICES.diamonds[st.dia].label.toLowerCase()+', '+((PRICES.settings[st.setting]||{}).label||'Pavé').toLowerCase()+' set)':''}`,g[k].q?'Quoted':g[k].s]);
  if(gems){lines.push([`${gems} × Gem accent`,gems*sell(PRICES.gem)]);sum+=gems*sell(PRICES.gem)}
  if(fangs){lines.push([`${fangs} × Fang shape`,fangs*sell(PRICES.fang)]);sum+=fangs*sell(PRICES.fang)}
  if(n){lines.push(['Mold kit',sell(PRICES.mold)]);sum+=sell(PRICES.mold);if(st.rush){lines.push(['Rush order',sell(PRICES.rush)]);sum+=sell(PRICES.rush)}if(st.custom)lines.push(['Custom design','Quoted'])}
@@ -1194,7 +1292,7 @@ function calc(st=S){const m=PRICES.metals[st.metal];const g={};let n=0,sum=0,fan
 function metalName(st=S){const m=PRICES.metals[st.metal];return m.colors.length>1?`${m.label}, ${COLORS[st.color].label.toLowerCase()}`:m.label}
 function gemDesc(st=S){const k={};['top','bottom'].forEach(a=>st.gems[a].forEach(x=>{if(x)k[x]=(k[x]||0)+1}));return Object.entries(k).map(([g,n])=>`${n} ${GEMS[g].label.toLowerCase()}`).join(', ')}
 function summary(st=S){const c=calc(st);if(!c.n)return '';const desc=a=>{const k={};st[a].forEach(x=>{if(x)k[x]=(k[x]||0)+1});const t=Object.entries(k).map(([f,n])=>`${n} ${PRICES.finishes[f].label.toLowerCase()}`).join(', ');return t||'none'};
- return `Metal: ${metalName(st)}\nTop (${c.top}): ${desc('top')}\nBottom (${c.bot}): ${desc('bottom')}${c.iced?`\nDiamonds: ${PRICES.diamonds[st.dia].label}`:''}${c.gems?`\nGems: ${gemDesc(st)}`:''}${st.custom?'\nCustom design: yes (see notes)':''}\nFangs: ${st.fangs?'yes':'no'} · Rush: ${st.rush?'yes':'no'}\nEstimate: ${money(c.sum)}`}
+ return `Metal: ${metalName(st)}\nTop (${c.top}): ${desc('top')}\nBottom (${c.bot}): ${desc('bottom')}${c.iced?`\nDiamonds: ${PRICES.diamonds[st.dia].label}\nSetting: ${(PRICES.settings[st.setting]||{}).label||'Pavé'}`:''}${c.gems?`\nGems: ${gemDesc(st)}`:''}${st.custom?'\nCustom design: yes (see notes)':''}\nFangs: ${st.fangs?'yes':'no'} · Rush: ${st.rush?'yes':'no'}\nEstimate: ${money(c.sum)}`}
 
 let shown=0,stopTween=null;
 function draw(){const m=PRICES.metals[S.metal];if(!m.colors.includes(S.color))S.color='white';
@@ -1210,6 +1308,7 @@ function draw(){const m=PRICES.metals[S.metal];if(!m.colors.includes(S.color))S.
  $$('[data-dia]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dia===S.dia);b.disabled=!c.iced;const v=sell((PRICES.iced[S.metal]||{})[b.dataset.dia]);b.querySelector('small').textContent=v==null?'quote':money(v)});
  $('#diaNote').textContent=c.iced?'price per iced tooth':'paint a tooth Iced to choose';
  $$('[data-gem]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gem===S.gemColor&&S.brush==='gem'));
+ $$('[data-set]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.set===S.setting);b.disabled=!c.iced});
  $$('[data-x]').forEach(b=>b.setAttribute('aria-checked',!!S[b.dataset.x]));
  $('#countLbl').innerHTML=`<b>${c.n}</b> ${c.n===1?'tooth':'teeth'} dressed · ${metalName()}`;
  $('#lines').innerHTML=c.lines.length?c.lines.map(([l,v])=>`<li><span>${l}</span><span>${typeof v==='number'?money(v):v}</span></li>`).join(''):`<li class="empty">No teeth yet. Try a quick start, or tap a tooth.</li>`;
@@ -1256,10 +1355,10 @@ mouth.addEventListener('pointerover',e=>{if(!paint)return;const t=e.target.close
 addEventListener('pointerup',()=>paint=null);addEventListener('pointercancel',()=>paint=null);
 mouth.addEventListener('keydown',e=>{const t=e.target.closest('.tooth');if(!t||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();const a=t.dataset.a,i=+t.dataset.i;snap();
  paint=modeFor(a,i);applyTooth(a,i);paint=null;draw()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-brush],[data-preset],[data-metal],[data-color],[data-dia],[data-x],[data-gem]');if(!b||b.disabled)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-brush],[data-preset],[data-metal],[data-color],[data-dia],[data-x],[data-gem],[data-set]');if(!b||b.disabled)return;
  if(b.dataset.brush){S.brush=b.dataset.brush}else if(b.dataset.gem){S.gemColor=b.dataset.gem;S.brush='gem'}else{snap();
   if(b.dataset.preset){clearAll();PRESETS[+b.dataset.preset][1](S)}
-  else if(b.dataset.metal)S.metal=b.dataset.metal;else if(b.dataset.color)S.color=b.dataset.color;else if(b.dataset.dia)S.dia=b.dataset.dia;else S[b.dataset.x]=!S[b.dataset.x]}
+  else if(b.dataset.metal)S.metal=b.dataset.metal;else if(b.dataset.color)S.color=b.dataset.color;else if(b.dataset.dia)S.dia=b.dataset.dia;else if(b.dataset.set)S.setting=b.dataset.set;else S[b.dataset.x]=!S[b.dataset.x]}
  draw()});
 $('#undoB').onclick=()=>{const p=undo.pop();if(p){S=JSON.parse(p);draw()}$('#undoB').disabled=!undo.length};
 $('#clearB').onclick=()=>{snap();clearAll();draw()};
@@ -1299,12 +1398,14 @@ const addFiles=fl=>{[...fl].filter(f=>f.type.startsWith('image/')).forEach(f=>{i
 $('#dFiles').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
 ['dragenter','dragover'].forEach(t=>$('#dDrop').addEventListener(t,e=>{e.preventDefault();$('#dDrop').classList.add('over')}));
 ['dragleave','drop'].forEach(t=>$('#dDrop').addEventListener(t,e=>{e.preventDefault();$('#dDrop').classList.remove('over');if(t==='drop'&&e.dataTransfer)addFiles(e.dataTransfer.files)}));
-function parseIdea(txt){const t=' '+txt.toLowerCase()+' ',has=r=>r.test(t);const A={teeth:'top6',style:'polished',metal:'k10',color:'yellow',dia:'labvvs',gem:'none',fangs:false,custom:false,rush:false};const got=[];
+function parseIdea(txt){const t=' '+txt.toLowerCase()+' ',has=r=>r.test(t);const A={teeth:'top6',style:'polished',setting:'pave',metal:'k10',color:'yellow',dia:'labvvs',gem:'none',fangs:false,custom:false,rush:false};const got=[];
  const bot=has(/bottom|lower/),top=has(/\btop|upper/),both=has(/top\s*(and|&|\+)\s*bottom|bottom\s*(and|&|\+)\s*top|full set|both|uppers? and lowers?/);
  const six=has(/\b6\b|\bsix\b/),eight=has(/\b8\b|\beight\b|\b10\b|\bten\b/);
  if(has(/single|one tooth|1 tooth|\bone\b.*\btooth\b/))A.teeth='single';else if(both||(top&&bot))A.teeth='both8';else if(bot)A.teeth=six?'bottom6':'bottom8';else if(eight)A.teeth='top8';else if(six||top)A.teeth='top6';
  if(A.teeth!=='top6'||top||bot)got.push('which teeth');
- if(has(/diamond.?cut|\bdc\b|cut pattern/)){A.style='cut';got.push('style')}else if(has(/open.?face|window/)){A.style='open';got.push('style')}
+ const SETKW=[['invisible',/invisible/],['micro',/micro.?pav/],['halfbezel',/half.?bezel/],['bezel',/bezel/],['flush',/flush/],['sharedprong',/shared.?prong/],['prong',/prong|claw/],['galaxy',/galaxy|mosaic|cluster/],['honeycomb',/honeycomb|hexagon/],['zigzag',/zig.?zag|chevron|baguette/],['pave',/pav[eé]/]];
+ for(const [k,r] of SETKW)if(has(r)){A.setting=k;A.style='iced';got.push('setting');break}
+ if(has(/diamond.?dust|\bdust\b|frost/)){A.style='dust';got.push('style')}else if(has(/diamond.?cut|\bdc\b|cut pattern/)){A.style='cut';got.push('style')}else if(has(/open.?face|window/)){A.style='open';got.push('style')}
  else if(has(/iced|icy|ice out|bust.?down|pave|pavé|diamonds?\b|vvs|\bvs\b|\bsi\b|moissanite|stones/)){A.style='iced';got.push('style')}else if(has(/polish|plain|solid|shiny/))got.push('style');
  if(has(/silver|925|sterling/)){A.metal='silver';A.color='white';got.push('metal')}else if(has(/gold|10k|\bk\b/)){A.metal='k10';got.push('metal')}
  if(A.metal==='k10'){if(has(/rose|pink gold/))A.color='rose';else if(has(/white gold|white/))A.color='white';else if(has(/yellow/))A.color='yellow'}
@@ -1317,7 +1418,8 @@ function parseIdea(txt){const t=' '+txt.toLowerCase()+' ',has=r=>r.test(t);const
  return {A,got}}
 const DQ=()=>[
  ['teeth','Which teeth?',[...(D.ai?[['photo','As in your photo']]:[]),['top6','Top 6'],['top8','Top 8'],['bottom6','Bottom 6'],['bottom8','Bottom 8'],['both8','Top + bottom 8'],['single','Single tooth']]],
- ['style','Style',[...(D.ai?[['photo','As in your photo']]:[]),['polished','Polished'],['cut','Diamond-cut'],['open','Open face'],['iced','Fully iced']]],
+ ['style','Style',[...(D.ai?[['photo','As in your photo']]:[]),['polished','Polished'],['cut','Diamond-cut'],['dust','Diamond-dust'],['open','Open face'],['iced','Fully iced']]],
+ ['setting','Stone setting',Object.entries(PRICES.settings).map(([k,v])=>[k,v.label])],
  ['metal','Metal',[['silver','Sterling silver'],['k10','10K gold']]],
  ['color','Gold colour',[['yellow','Yellow'],['white','White'],['rose','Rose']]],
  ['dia','Diamonds',Object.entries(PRICES.diamonds).map(([k,d])=>[k,d.label])],
@@ -1325,8 +1427,8 @@ const DQ=()=>[
  ['x','Extras',[['fangs','Fangs'],['custom','Custom details'],['rush','Rush (about 2 weeks)']]]];
 const hasGems=ai=>['top','bottom'].some(a=>ai.gems[a].some(Boolean));
 const usesIce=A=>A.style==='iced'||(A.style==='photo'&&D.ai&&['top','bottom'].some(a=>D.ai[a].includes('iced')))||(A.gem!=='none');
-function dRender(){const A=D.ans;$('#dQ').innerHTML=DQ().map(([k,l,opts])=>{const dis=(k==='color'&&A.metal==='silver')||(k==='dia'&&!usesIce(A));
- return `<div class="grp"><div class="gl">${l}${dis?`<em>${k==='color'?'silver is white only':'for iced pieces'}</em>`:''}</div><div class="chips">${opts.map(([v,t])=>{const on=k==='x'?A[v]:A[k]===v;return `<button type="button" class="chip" data-dq="${k}" data-v="${v}" aria-pressed="${!!on}" ${dis?'disabled':''}>${t}</button>`}).join('')}</div></div>`}).join('')}
+function dRender(){const A=D.ans;$('#dQ').innerHTML=DQ().map(([k,l,opts])=>{const dis=(k==='color'&&A.metal==='silver')||((k==='dia'||k==='setting')&&!usesIce(A));
+ return `<div class="grp"><div class="gl">${l}${dis?`<em>${k==='color'?'silver is white only':'for iced pieces'}</em>`:''}${k==='setting'&&!dis?'<em><a href="#settings" data-go="settings" style="text-decoration:underline">what\'s the difference?</a></em>':''}</div><div class="chips">${opts.map(([v,t])=>{const on=k==='x'?A[v]:A[k]===v;return `<button type="button" class="chip" data-dq="${k}" data-v="${v}" aria-pressed="${!!on}" ${dis?'disabled':''}>${t}</button>`}).join('')}</div></div>`}).join('')}
 $('#dQ').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b||b.disabled)return;const k=b.dataset.dq,v=b.dataset.v;if(k==='x')D.ans[v]=!D.ans[v];else D.ans[k]=v;if(k==='metal'&&v==='silver')D.ans.color='white';dRender()});
 const PRESET_SEL={top6:{top:[1,2,3,4,5,6]},top8:{top:[0,1,2,3,4,5,6,7]},bottom6:{bottom:[1,2,3,4,5,6]},bottom8:{bottom:[0,1,2,3,4,5,6,7]},both8:{top:[0,1,2,3,4,5,6,7],bottom:[0,1,2,3,4,5,6,7]},single:{top:[3]}};
 function ansToState(A){const st=blank(),ai=D.ai;
@@ -1337,10 +1439,10 @@ function ansToState(A){const st=blank(),ai=D.ai;
  if(A.gem==='photo'&&ai)['top','bottom'].forEach(a=>ai.gems[a].forEach((g,i)=>{if(g&&st[a][i])st.gems[a][i]=g}));
  else if(A.gem&&A.gem!=='none'&&GEMS[A.gem]){const a=st.top.some(Boolean)?'top':'bottom';[3,4].forEach(i=>{if(st[a][i])st.gems[a][i]=A.gem})}
  const firstFin=['top','bottom'].map(a=>st[a].find(Boolean)).find(Boolean)||'polished';
- Object.assign(st,{metal:A.metal,color:A.metal==='silver'?'white':A.color,dia:A.dia,fangs:A.fangs&&st.top.some(Boolean),custom:A.custom||(D.files.length>0&&!ai),rush:A.rush,brush:firstFin});return st}
+ Object.assign(st,{setting:A.setting||'pave',metal:A.metal,color:A.metal==='silver'?'white':A.color,dia:A.dia,fangs:A.fangs&&st.top.some(Boolean),custom:A.custom||(D.files.length>0&&!ai),rush:A.rush,brush:firstFin});return st}
 /* send photos + text to the AI reader */
 async function fileToB64(f){try{const bm=await createImageBitmap(f);const sc=Math.min(1,1024/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}catch(e){return null}}
-function validAI(d){const F=[null,'polished','cut','open','iced'],G=[null,...Object.keys(GEMS)];const ok8=(a,al)=>Array.isArray(a)&&a.length===8&&a.every(x=>al.includes(x));
+function validAI(d){const F=[null,'polished','cut','open','iced','dust'],G=[null,...Object.keys(GEMS)];const ok8=(a,al)=>Array.isArray(a)&&a.length===8&&a.every(x=>al.includes(x));
  if(!d||!ok8(d.top,F)||!ok8(d.bottom,F)||!d.gems||!ok8(d.gems.top,G)||!ok8(d.gems.bottom,G))return null;if(!d.top.some(Boolean)&&!d.bottom.some(Boolean))return null;return d}
 async function readDesign(text,files){if(!AI.endpoint)return {state:'off'};
  try{const images=(await Promise.all(files.slice(0,3).map(fileToB64))).filter(Boolean).map(data=>({media_type:'image/jpeg',data}));
@@ -1354,7 +1456,7 @@ $('#dNext1').onclick=async()=>{const txt=$('#dPrompt').value.trim();if(!txt&&!D.
  const R=await readDesign(txt,D.files);btn.disabled=false;lbl.textContent='Continue';
  D.ai=R.state==='ok'?R.ai:null;const {A,got}=parseIdea(txt);
  if(D.ai){const ai=D.ai;A.teeth='photo';A.style='photo';A.gem=hasGems(ai)?'photo':'none';
-  if(ai.metal!=='unknown')A.metal=ai.metal;A.color=A.metal==='silver'?'white':ai.color;if(ai.stones)A.dia=ai.stones;A.fangs=ai.fangs||A.fangs;A.custom=ai.custom||A.custom}
+  if(ai.setting&&PRICES.settings[ai.setting])A.setting=ai.setting;if(ai.metal!=='unknown')A.metal=ai.metal;A.color=A.metal==='silver'?'white':ai.color;if(ai.stones)A.dia=ai.stones;A.fangs=ai.fangs||A.fangs;A.custom=ai.custom||A.custom}
  D.ans=A;
  const parts=[];
  if(D.ai){parts.push(`We read your ${D.files.length?(D.files.length>1?'photos':'photo'):'description'}: ${D.ai.summary||'design found'}.`);
@@ -1551,6 +1653,27 @@ function capture(){const r=ts.getBoundingClientRect(),k=2,c=document.createEleme
 $('#toShot').onclick=capture;$('#toSnap').onclick=capture;
 new ResizeObserver(()=>{if(TO.mode==='manual')layoutTry()}).observe(ts);
 $('#toReq').onclick=()=>{const st=TO.st;closeTry();setTimeout(()=>openModal('',st),320)};
+
+/* ===== settings guide: 3D close-ups (rendered as each card scrolls into view) + side-view sketches ===== */
+const STYLES2=[['cut','Diamond-cut','Grooves cut into the metal so it flashes in the light. No stones.',['Finish','No stones']],
+ ['dust','Diamond-dust','A fine textured finish that glitters like crushed ice. No stones.',['Finish','No stones']],
+ ['open','Open face','A metal border frames each tooth and your natural tooth shows in the middle. Pairs with any finish or setting.',['Coverage']],
+ ['endcaps','End caps','Coverage on the outer teeth at the corners of the smile, so metal shows when you talk or turn your head.',['Coverage']]];
+$('#sgrid').innerHTML=Object.entries(PRICES.settings).map(([k,v],i)=>`<li class="sc rv" style="--d:${(i%3)*80}ms"><div class="ph" data-shot="set:${k}"><span class="ld">Rendering…</span></div><div class="bd2"><h3>${setIcon(k)}${v.label}</h3><p>${v.desc}</p>${setSketch(k)}<div class="tg2">${v.tags.map(t=>`<span>${t}</span>`).join('')}</div><button class="small-b use" type="button" data-useset="${k}">Use this setting</button></div></li>`).join('');
+$('#sgrid2').innerHTML=STYLES2.map(([k,l,d,tags],i)=>`<li class="sc rv" style="--d:${(i%3)*80}ms"><div class="ph" data-shot="sty:${k}"><span class="ld">Rendering…</span></div><div class="bd2"><h3>${l}</h3><p>${d}</p><div class="tg2">${tags.map(t=>`<span>${t}</span>`).join('')}</div><button class="small-b use" type="button" data-usesty="${k}">Try it in the builder</button></div></li>`).join('');
+function shotState(key){const [t,k]=key.split(':'),e=()=>Array(8).fill(null),bg=[srgb('#151515'),srgb('#0a0a0a')];
+ if(t==='set')return {st:{top:[null,null,'iced','iced','iced','iced',null,null],bottom:e(),gems:{top:e(),bottom:e()},metal:'k10',color:'yellow',fangs:false,setting:k},v:{yaw:.2,pitch:.06,dist:3.7,target:[0,.62,.2],bg}};
+ if(k==='endcaps'){const top=['iced','iced',null,null,null,null,'iced','iced'];return {st:{top,bottom:[...top],gems:{top:e(),bottom:e()},metal:'k10',color:'yellow',fangs:false,setting:'pave'},v:{yaw:.35,pitch:.1,dist:9.5,target:[0,-.05,-.3],bg}}}
+ return {st:{top:[null,null,k,k,k,k,null,null],bottom:e(),gems:{top:e(),bottom:e()},metal:'k10',color:'yellow',fangs:false,setting:'pave'},v:{yaw:.2,pitch:.06,dist:4.4,target:[0,.6,.15],bg}}}
+const shotQ=[];let shotBusy=false;
+function pumpShots(){if(shotBusy||!shotQ.length||!G3O)return;shotBusy=true;const el=shotQ.shift();setTimeout(()=>{try{const {st,v}=shotState(el.dataset.shot);G3O.render(st,v,720,450);
+ const im=document.createElement('img');im.alt='';im.src=G3O.canvas.toDataURL('image/jpeg',.88);el.innerHTML='';el.append(im)}catch(e){el.innerHTML='<span class="ld">Preview unavailable</span>'}shotBusy=false;pumpShots()},30)}
+const shotIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){shotIO.unobserve(e.target);shotQ.push(e.target);pumpShots()}}),{rootMargin:'300px'});
+if(G3O)$$('[data-shot]').forEach(el=>shotIO.observe(el));else $$('[data-shot] .ld').forEach(el=>el.textContent='3D preview not available on this device');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-useset],[data-usesty]');if(!a)return;snap();
+ if(a.dataset.useset){S.setting=a.dataset.useset;if(!['top','bottom'].some(x=>S[x].includes('iced'))){for(let i=1;i<7;i++)S.top[i]='iced'}S.brush='iced'}
+ else{const k=a.dataset.usesty;if(k==='endcaps'){const b=(S.brush==='erase'||S.brush==='gem')?'iced':S.brush;[0,1,6,7].forEach(i=>{S.top[i]=b;S.bottom[i]=b})}else{S.brush=k;if(!calc().n){for(let i=1;i<7;i++)S.top[i]=k}}}
+ draw();go('build')});
 
 /* ===== ad slots ===== */
 (function initAds(){const els=$$('.adslot[data-ad]');
