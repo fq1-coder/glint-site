@@ -109,12 +109,25 @@ ul{list-style:none}img,svg{display:block}
 }
 
 /* hero */
-#home{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 2rem 2rem;background:var(--hero-to)}
-.lq{position:absolute;inset:0;z-index:0}
-.lq img,.lq canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lq canvas{pointer-events:none}
+#home{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 2rem 2rem;background:linear-gradient(180deg,#cdcdcf,#b9b9bc 75%)}
+.hwrap{position:absolute;z-index:1;left:0;right:0;bottom:3.5rem;aspect-ratio:3/2}
+@media(min-width:1024px){.wm{display:none}.hwrap{--fl:16%;--fr:86%;--ft:14%;left:auto;right:-1vw;bottom:auto;top:52%;width:min(64vw,calc(86vh*1.5));transform:translateY(-55%)}}
+.hcar{position:absolute;inset:0;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl,5%),#000 var(--fr,95%),transparent),linear-gradient(to bottom,transparent,#000 var(--ft,10%),#000 88%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 var(--fl,5%),#000 var(--fr,95%),transparent),linear-gradient(to bottom,transparent,#000 var(--ft,10%),#000 88%,transparent);mask-composite:intersect}
+.hcar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity 1.4s cubic-bezier(.4,0,.2,1),transform 11s linear}
+.hcar img.on{opacity:1;transform:scale(1)}
+.hcar-ui{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;opacity:0;transition:opacity .8s .9s}
+body.ready .hcar-ui{opacity:1}
+@media(min-width:1024px){.hcar-ui{left:32%;bottom:9%}}
+.hcar-dots{display:flex;gap:.3rem;padding:.4rem .55rem;border-radius:99px;background:rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hcar-dots button{width:.4rem;height:.4rem;padding:0;border-radius:99px;background:rgba(17,17,17,.25);transition:width .4s,background .4s;position:relative;overflow:hidden}
+.hcar-dots button.on{width:1.75rem;background:rgba(17,17,17,.18)}
+.hcar-dots button.on::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:hcp var(--dur,10s) linear forwards}
+@keyframes hcp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.hcar img{transition:opacity .4s;transform:none!important}}
 .vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent 40%,transparent 70%,rgba(255,255,255,.3))}
-.wm{pointer-events:none;position:absolute;inset-inline:0;bottom:7rem;z-index:1;text-align:center;user-select:none;font-weight:700;line-height:1;font-size:min(13rem,30vw);color:#fff;letter-spacing:-.02em}
+.wm{pointer-events:none;position:absolute;inset-inline:0;bottom:7rem;z-index:0;text-align:center;user-select:none;font-weight:700;line-height:1;font-size:min(13rem,30vw);color:#fff;letter-spacing:-.02em}
 .hero-g{position:relative;z-index:20;display:flex;flex-direction:column;gap:2rem;padding-top:7rem;padding-bottom:calc(3rem + 70vw);pointer-events:none}
 .hero-g a,.hero-g button{pointer-events:auto}
 @media(min-width:1024px){.hero-g{display:grid;min-height:100vh;min-height:100lvh;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.5rem;padding-top:9rem;padding-bottom:7rem}}
@@ -523,14 +536,15 @@ textarea.fc{resize:none}.fc[readonly]{font-size:.8rem;color:rgba(17,17,17,.7)}
 
 <main id="main">
 <section id="home">
- <div class="lq"><img id="lqBase" alt="A gold grill with polished and diamond-cut teeth" /><canvas id="lqCvs" aria-hidden="true"></canvas></div>
+ <div class="hwrap"><div class="hcar" id="hcar" role="region" aria-roledescription="carousel" aria-label="Featured grillz"></div>
+ <div class="hcar-ui"><div class="hcar-dots" id="hcarDots"></div></div></div>
  <div class="vig"></div>
  <div class="wm rv hero-rv" style="--o:.4;--y:20px;--d:300ms" aria-hidden="true">GLINT</div>
  <div class="shell hero-g">
   <div class="hl">
    <span class="eyebrow rv hero-rv" style="--y:10px;--d:200ms">Custom grillz studio</span>
    <h1 class="h1 lr hero-rv" data-d="250" data-st="120"><span class="l"><span>Built tooth</span></span><span class="l"><span>by tooth,</span></span><span class="l"><span>priced as you go</span></span></h1>
-   <div class="hint rv hero-rv" style="--d:650ms"><span class="st"><svg class="ico"><use href="#i-logo"/></svg><svg class="ico"><use href="#i-logo"/></svg><svg class="ico"><use href="#i-logo"/></svg></span><span id="hintTxt">Move across the grill to ice it out</span></div>
+   <div class="hint rv hero-rv" style="--d:650ms"><span class="st"><svg class="ico"><use href="#i-logo"/></svg><svg class="ico"><use href="#i-logo"/></svg><svg class="ico"><use href="#i-logo"/></svg></span><span id="hintTxt">Featured pieces · click the photo for the next one</span></div>
    <div class="ctas rv hero-rv" style="--d:750ms">
     <a class="pill dark arr" href="#build" data-go="build"><span class="pi">Start designing<span class="bd"><svg class="ico r"><use href="#i-ar"/></svg></span></span></a>
     <a class="pill outline" href="#work" data-go="work"><span class="pi">See our work</span></a>
@@ -577,7 +591,7 @@ textarea.fc{resize:none}.fc[readonly]{font-size:.8rem;color:rgba(17,17,17,.7)}
    <div class="grp"><div class="gl">Colour <em id="colorNote"></em></div><div class="chips" id="colors"></div></div>
    <div class="grp"><div class="gl">Diamonds <em id="diaNote">price per iced tooth</em></div><div class="dias" id="dias"></div></div>
    <div class="grp"><div class="gl">Stone setting <em id="setNote"><a href="#settings" data-go="settings" style="text-decoration:underline">see the guide</a></em></div><div class="chips" id="sets"></div></div>
-   <div class="grp"><div class="gl">Gem accents <em>+<span id="gemP"></span> each · use the Gem brush</em></div><div class="chips" id="gems"></div></div>
+   <div class="grp"><div class="gl">Gem accents <em>price per stone · use the Gem brush</em></div><div class="chips" id="gems"></div></div>
    <div class="grp"><div class="gl">Extras</div><div class="sws" id="extras"></div></div>
    <div class="price">
     <div class="ptop"><div><div class="k">Starting at</div><div class="total" id="total">$0</div></div><div class="eta" id="eta">Pick a tooth to start</div></div>
@@ -804,6 +818,8 @@ const PRICES = {
   },
   turnaround:'3–4 weeks', rushTurnaround:'about 2 weeks',
   gem:60, fang:30, mold:25, rush:90,
+  // Gem accent price per stone, by stone (shop price; website fee added on top). Falls back to 'gem' above.
+  gems:{ruby:60, sapphire:60, emerald:60, pink:60, opal:60, diamond:60, moissanite:60},
   // Website fee: added on top of every price above and built into what customers see (0.10 = 10%).
   // The prices above are the shop's own prices; customers see each one plus this fee, rounded to the dollar.
   fee:0.10
@@ -825,7 +841,7 @@ const ADS={client:'',            // e.g. 'ca-pub-1234567890123456'
   showPlaceholders:true};        // set false before launch if you don't have ads yet (hides the empty 'Ad space' boxes)
 /* ===== AI design reader: the Describe step sends photos/text here (see api/design.js). Leave as is on Vercel; set '' to turn off. ===== */
 const AI={endpoint:'/api/design',timeoutMs:45000};
-const GEMS={ruby:{label:'Ruby',c:['#ffb3c2','#d0103a','#5e0016']},sapphire:{label:'Sapphire',c:['#b9d4ff','#1f5fd6','#0a1f5c']},emerald:{label:'Emerald',c:['#b9f5cf','#11a052','#04391c']},pink:{label:'Pink',c:['#ffd6ec','#f04fa3','#7a0f4a']},opal:{label:'Opal',c:['#ffffff','#9fe3ff','#b48cff']}};
+const GEMS={ruby:{label:'Ruby',c:['#ffb3c2','#d0103a','#5e0016']},sapphire:{label:'Sapphire',c:['#b9d4ff','#1f5fd6','#0a1f5c']},emerald:{label:'Emerald',c:['#b9f5cf','#11a052','#04391c']},pink:{label:'Pink',c:['#ffd6ec','#f04fa3','#7a0f4a']},opal:{label:'Opal',c:['#ffffff','#9fe3ff','#b48cff']},diamond:{label:'Diamond',c:['#ffffff','#e8eef6','#9aa6b6']},moissanite:{label:'Moissanite',c:['#ffffff','#f3e9ff','#8fd3ff']}};
 const COLORS={yellow:{label:'Yellow',c:'#e9c25c'},white:{label:'White',c:'#dfe2e6'},rose:{label:'Rose',c:'#e8a891'}};
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -908,7 +924,7 @@ uniform vec2 uRes;uniform vec3 uRo;uniform mat3 uCam;uniform float uFk;uniform v
 uniform vec4 tA[16];uniform vec4 tB[16];uniform vec4 tC[16];
 uniform float bT[9];uniform float bB[9];
 uniform float uK,uGT,uGB,uBZ,uXT,uXB;
-uniform vec3 uMetal;uniform vec3 uGem[6];
+uniform vec3 uMetal;uniform vec3 uGem[8];
 uniform float uHover;uniform int uPick;uniform vec2 uPickPx;uniform float uSet;
 uniform vec3 uBg0,uBg1;uniform float uLight;uniform float uTry;
 const vec3 L1=vec3(0.,.749,.663);const vec3 L2=vec3(-.796,.1,.597);const vec3 L3=vec3(.751,0.,.66);
@@ -1040,6 +1056,8 @@ vec3 shade(vec3 p,vec3 rd,float idf){
   vec3 nn=normalize(n+Tx*tl.x+Ty*tl.y);
   if(mode==1)col=stoneM(sc*1.04,n,V,o*.8,.22,p,sh);
   else if(mode==2){gStone=1.;col=diamond(nn,V,hs,sec,tint*(.85+.3*hs))*mix(.5,1.,o)*mix(.75,1.,sh);}
+  else if(mode==3&&C.y>5.5){gStone=1.;float fz=C.y>6.5?.38:.14;vec3 r=reflect(-V,nn);vec3 fire=.55+.45*cos(6.2832*(hs*2.+sec*.21+vec3(0.,.33,.67)));
+   col=diamond(nn,V,hs,sec,vec3(1.))*mix(vec3(1.),fire,fz)*1.1*mix(.6,1.,o);}
   else if(mode==3){gStone=1.;int gi=int(C.y+.5);vec3 gc=uGem[gi];
    if(gi==5){gc=(.55+.45*cos(6.2832*(vn(p*14.)*1.5+vec3(0.,.33,.67))))*vec3(.8,.9,1.);}
    vec3 r=reflect(-V,nn);vec3 r2=rX(rY(r,sec*.8),.6);
@@ -1065,9 +1083,9 @@ void main(){
 const G3_VERT=`#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const ARCH_K=.075,GUM_T=1.25,GUM_B=-1.2,ARCH_BZ=-.16,TTK=[.85,.8,.62,.7,.7,.62,.8,.85],BTK=[.85,.78,.6,.58,.58,.6,.78,.85];
-const FIN_CODE={polished:1,cut:2,open:3,iced:4,dust:5},SET_CODE={pave:1,micro:2,invisible:3,bezel:4,halfbezel:5,flush:6,prong:7,sharedprong:8,galaxy:9,honeycomb:10,zigzag:11},GEM_CODE={ruby:1,sapphire:2,emerald:3,pink:4,opal:5};
+const FIN_CODE={polished:1,cut:2,open:3,iced:4,dust:5},SET_CODE={pave:1,micro:2,invisible:3,bezel:4,halfbezel:5,flush:6,prong:7,sharedprong:8,galaxy:9,honeycomb:10,zigzag:11},GEM_CODE={ruby:1,sapphire:2,emerald:3,pink:4,opal:5,diamond:6,moissanite:7};
 const F0C={yellow:{k10:[.97,.8,.5]},rose:{k10:[.96,.72,.62]},white:{silver:[.97,.965,.95],k10:[.8,.81,.82]}}; // linear reflectance: 10K yellow gold, 10K rose gold, sterling silver, rhodium-plated white gold
-const GEMLIN=[0,0,0,.62,0.,.025,.01,.05,.6,0.,.4,.08,.92,.1,.3,.9,.9,.95];
+const GEMLIN=[0,0,0,.62,0.,.025,.01,.05,.6,0.,.4,.08,.92,.1,.3,.9,.9,.95,1,1,1,1,1,1];
 function archLay(W,gap,bz){const tot=W.reduce((a,b)=>a+b,0)+gap*7;
  const arc=x=>{let s=0,n=200,dx=x/n;for(let i=0;i<n;i++){const xm=(i+.5)*dx;s+=Math.sqrt(1+(2*ARCH_K*xm)**2)*dx}return s};
  const xAt=s=>{let lo=0,hi=6;const sg=Math.sign(s),as=Math.abs(s);for(let k=0;k<40;k++){const m=(lo+hi)/2;if(arc(m)<as)lo=m;else hi=m}return sg*(lo+hi)/2};
@@ -1191,44 +1209,24 @@ paintTip();$('#hcRow').addEventListener('click',e=>{if(e.target.closest('#hcPrev
 $('#hcRow').addEventListener('keydown',e=>{if(e.target.id==='hcRow'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stepTip(1)}});
 $('#metalList').innerHTML=['Silver','10K gold','Moissanite','Lab diamonds','SI','VS','VVS'].map(n=>`<li><span class="hv">${icon('i-dot')}${n}</span></li>`).join('');
 
-/* ===== hero liquid reveal ===== */
-const HERO_BASE={top:['cut','polished','cut','polished','polished','cut','polished','cut'],bottom:[null,'polished','polished','polished','polished','polished','polished',null],metal:'k10',color:'yellow',fangs:true};
-const HERO_ICE={top:Array(8).fill('iced'),bottom:[null,'iced','iced','iced','iced','iced','iced',null],metal:'k10',color:'white',fangs:true};
-const heroEl=$('#home'),lqBox=$('.lq'),baseImg=$('#lqBase'),cvs=$('#lqCvs');
-function heroSVG(W,H,st,px){const lg=innerWidth>=1024;const sb=$('.sbar').offsetHeight||56;let u,cx,gy1;
- if(lg){u=Math.min(W*.4/6.6,H*.6/5);cx=W*.72;gy1=H*.43-1.45*u}else{u=Math.min(W*.86/6.6,140);cx=W/2;gy1=H-sb-1.1*u-2.9*u}
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${px?W*px:W}" height="${px?H*px:H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecebe9"/><stop offset="1" stop-color="#c9c9c9"/></linearGradient><radialGradient id="sp"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bg)"/><ellipse cx="${cx}" cy="${gy1+1.45*u}" rx="${u*5}" ry="${u*3.6}" fill="url(#sp)"/>${renderMouth(st,{cx,gy1,u,p:px?'hi':'hb'})}</svg>`}
-const dataURL=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-const LQ={brushRadius:143,decay:.016};let dpr=Math.min(devicePixelRatio||1,2),ctx=cvs.getContext('2d'),cover=document.createElement('canvas'),brush=document.createElement('canvas'),radius=0,diam=0,points=[],last=null,idle=999,running=false,hasCover=false;
-let heroSize='';
-function heroView(W,H){const FKv=2*Math.tan(14*Math.PI/180),sb=$('.sbar').offsetHeight||56;let cx,cy,dist;
- if(innerWidth>=1024){cx=W*.73;cy=H*.44;dist=Math.max(4.8/(.6*FKv),8.2/((W*.48/H)*FKv))}
- else{cx=W/2;dist=8.2/((W*.98/H)*FKv);const gh=4.8/(dist*FKv)*H;cy=H-sb-gh*.5-6}
- return {yaw:-.22,pitch:.1,dist,target:[0,-.05,-.3],shift:[-((cx-W/2)/H)*FKv,-((H/2-cy)/H)*FKv],light:true,bg:[srgb('#ecebe9'),srgb('#c9c9c9')]}}
-function buildHero(){const r=lqBox.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
- const key=W+'x'+H+(innerWidth>=1024);if(key===heroSize)return;heroSize=key;
- if(!RM){cvs.width=Math.round(W*dpr);cvs.height=Math.round(H*dpr);cover.width=cvs.width;cover.height=cvs.height;radius=LQ.brushRadius*dpr;diam=Math.ceil(radius*2);brush.width=brush.height=diam}
- if(G3O){const v=heroView(W,H),sc=Math.min(dpr,1.25);
-  G3O.render(HERO_BASE,v,W*sc,H*sc);baseImg.src=G3O.canvas.toDataURL('image/jpeg',.92);if(RM)return;
-  G3O.render(HERO_ICE,v,W*sc,H*sc);const c=cover.getContext('2d');c.clearRect(0,0,cover.width,cover.height);c.drawImage(G3O.canvas,0,0,cover.width,cover.height);hasCover=true;return}
- baseImg.src=dataURL(heroSVG(W,H,HERO_BASE));if(RM)return;
- const img=new Image();img.onload=()=>{const c=cover.getContext('2d'),s=Math.max(cover.width/img.width,cover.height/img.height),w=img.width*s,h=img.height*s;
-  c.clearRect(0,0,cover.width,cover.height);c.drawImage(img,(cover.width-w)/2,(cover.height-h)/2,w,h);hasCover=true};
- img.src=dataURL(heroSVG(W,H,HERO_ICE,dpr))}
-let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(buildHero,120)}).observe(lqBox);buildHero();
-function stamp(x,y){const b=brush.getContext('2d'),c=diam/2;b.clearRect(0,0,diam,diam);b.globalCompositeOperation='source-over';
- const g=b.createRadialGradient(c,c,0,c,c,c);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.82)');g.addColorStop(1,'rgba(255,255,255,0)');
- b.fillStyle=g;b.fillRect(0,0,diam,diam);b.globalCompositeOperation='source-in';b.drawImage(cover,x-c,y-c,diam,diam,0,0,diam,diam);
- ctx.globalCompositeOperation='source-over';ctx.drawImage(brush,x-c,y-c)}
-function tickLQ(){const drawing=points.length>0;if(drawing)idle=0;else{idle++;if(idle>120){running=false;return}}
- const fade=drawing?LQ.decay:Math.min(LQ.decay+idle*.004,.5);ctx.globalCompositeOperation='destination-out';ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,cvs.width,cvs.height);
- if(drawing&&hasCover){points.forEach(p=>stamp(p[0],p[1]))}points=[];if(idle===120)ctx.clearRect(0,0,cvs.width,cvs.height);
- requestAnimationFrame(tickLQ)}
-if(!RM){addEventListener('pointermove',e=>{const r=cvs.getBoundingClientRect();const x=(e.clientX-r.left)*dpr,y=(e.clientY-r.top)*dpr;
- if(x<-radius||y<-radius||x>cvs.width+radius||y>cvs.height+radius){last=null;return}
- if(last){const dx=x-last[0],dy=y-last[1],dist=Math.hypot(dx,dy),step=Math.max(radius*.3,1),n=Math.min(Math.ceil(dist/step),60);for(let i=1;i<=n;i++)points.push([last[0]+dx*i/n,last[1]+dy*i/n])}else points.push([x,y]);
- last=[x,y];if(!running){running=true;idle=0;requestAnimationFrame(tickLQ)}},{passive:true})}
-if(!matchMedia('(hover:hover)').matches)$('#hintTxt').textContent='Drag across the grill to ice it out';
+/* ===== hero carousel ===== */
+const HERO={interval:10000,count:17,alt:'Custom grill on a stone mold'};
+(()=>{const box=$('#hcar'),dots=$('#hcarDots'),N=HERO.count;let i=0,t=null,imgs=[];
+ for(let k=0;k<N;k++){const im=document.createElement('img');im.alt=k?'':HERO.alt;im.decoding='async';im.draggable=false;if(k<2)im.src=`hero/h${String(k+1).padStart(2,'0')}.jpg`;box.append(im);imgs.push(im)}
+ dots.style.setProperty('--dur',HERO.interval+'ms');
+ dots.innerHTML=imgs.map((_,k)=>`<button aria-label="Show piece ${k+1}"></button>`).join('');
+ const db=[...dots.children];
+ const load=k=>{const im=imgs[(k+N)%N];if(!im.src)im.src=`hero/h${String((k+N)%N+1).padStart(2,'0')}.jpg`};
+ function show(n){imgs[i].classList.remove('on');db[i].classList.remove('on');i=(n+N)%N;load(i);load(i+1);
+  const im=imgs[i];im.alt=HERO.alt+` (${i+1} of ${N})`;void im.offsetWidth;im.classList.add('on');
+  db[i].classList.remove('on');void db[i].offsetWidth;db[i].classList.add('on');arm()}
+ function arm(){clearTimeout(t);if(!document.hidden)t=setTimeout(()=>show(i+1),HERO.interval)}
+ db.forEach((b,k)=>b.addEventListener('click',()=>show(k)));
+ let sx=null;box.addEventListener('pointerdown',e=>{sx=e.clientX});
+ box.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;show(Math.abs(dx)>40&&dx>0?i-1:i+1)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else show(i)});
+ const first=imgs[0];const go=()=>show(0);first.complete?go():first.addEventListener('load',go,{once:true})})();
+if(!matchMedia('(hover:hover)').matches)$('#hintTxt').textContent='Featured pieces · swipe or tap the photo';
 
 /* ===== builder ===== */
 const FIN_KEYS=Object.keys(PRICES.finishes);
@@ -1240,7 +1238,7 @@ const mouth=$('#mouth');
 
 $('#brushes').innerHTML=[...FIN_KEYS,'gem','erase'].map(k=>`<button class="br" data-brush="${k}"><span class="sw ${k}">${k==='erase'?icon('i-x'):''}</span>${k==='erase'?'Erase':k==='gem'?'Gem':PRICES.finishes[k].label}</button>`).join('');
 $('#sets').innerHTML=Object.entries(PRICES.settings).map(([k,v])=>`<button class="chip setc" data-set="${k}">${setIcon(k)}${v.label}</button>`).join('');
-$('#gems').innerHTML=Object.entries(GEMS).map(([k,g])=>`<button class="chip" data-gem="${k}"><span class="gdot" style="background:radial-gradient(circle at 35% 30%,${g.c[0]},${g.c[1]} 55%,${g.c[2]})"></span>${g.label}</button>`).join('');$('#gemP').textContent=money(sell(PRICES.gem));
+$('#gems').innerHTML=Object.entries(GEMS).map(([k,g])=>`<button class="chip" data-gem="${k}"><span class="gdot" style="background:${k==='moissanite'?'conic-gradient(from 30deg,#fff,#cfe9ff,#ffe3f5,#fff7cf,#d8ffe9,#fff)':`radial-gradient(circle at 35% 30%,${g.c[0]},${g.c[1]} 55%,${g.c[2]})`};box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)"></span>${g.label}<small>${money(sell(((PRICES.gems||{})[k])??PRICES.gem))}</small></button>`).join('');
 const PRESETS=[['Top 6',s=>{for(let i=1;i<7;i++)s.top[i]=f(s)}],['Top 8',s=>{s.top.fill(f(s))}],['Top + bottom 8',s=>{s.top.fill(f(s));s.bottom.fill(f(s))}],['Single tooth',s=>{s.top[2]=f(s)}],['Fang set',s=>{s.top[1]=s.top[6]=f(s);s.fangs=true}],['End caps',s=>{[0,1,6,7].forEach(i=>{s.top[i]=f(s);s.bottom[i]=f(s)})}]];
 function f(s){return (s.brush==='erase'||s.brush==='gem')?'polished':s.brush}
 /* small top-view icons for each setting */
@@ -1281,11 +1279,11 @@ $('#colors').innerHTML=Object.entries(COLORS).map(([k,c])=>`<button class="chip"
 $('#dias').innerHTML=['Natural','Lab'].map(gp=>`<div class="dgrp"><span class="dgl">${gp==='Natural'?'Natural diamonds':'Lab stones'}</span><div class="chips">${Object.entries(PRICES.diamonds).filter(([,d])=>d.group===gp).map(([k,d])=>`<button class="chip" data-dia="${k}">${d.short}<small></small></button>`).join('')}</div></div>`).join('');
 $('#extras').innerHTML=`<button class="swr" role="switch" data-x="fangs"><span>Fangs on top canines<small>+${money(sell(PRICES.fang))} per fang</small></span><span class="trk"></span></button><button class="swr" role="switch" data-x="custom"><span>Custom design<small>Letters, hearts, snakes and more · quoted after review</small></span><span class="trk"></span></button><button class="swr" role="switch" data-x="rush"><span>Rush order<small>+${money(sell(PRICES.rush))} · ready in ${PRICES.rushTurnaround}</small></span><span class="trk"></span></button>`;
 
-function calc(st=S){const m=PRICES.metals[st.metal];const g={};let n=0,sum=0,fangs=0,gems=0;
+function calc(st=S){const m=PRICES.metals[st.metal];const g={};let n=0,sum=0,fangs=0,gems=0,gemSum=0;
  let quoted=false;['top','bottom'].forEach(a=>st[a].forEach((fn,i)=>{if(!fn)return;n++;const ib=(PRICES.iced[st.metal]||{})[st.dia];const p=sell(fn==='iced'?(ib==null?null:ib+((PRICES.settings[st.setting]||{}).add||0)):m.per+PRICES.finishes[fn].add);
-  g[fn]=g[fn]||{c:0,s:0,q:false};g[fn].c++;if(p==null){g[fn].q=true;quoted=true}else{g[fn].s+=p;sum+=p}if(a==='top'&&st.fangs&&(i===1||i===6))fangs++;if(st.gems[a][i])gems++}));
+  g[fn]=g[fn]||{c:0,s:0,q:false};g[fn].c++;if(p==null){g[fn].q=true;quoted=true}else{g[fn].s+=p;sum+=p}if(a==='top'&&st.fangs&&(i===1||i===6))fangs++;if(st.gems[a][i]){gems++;gemSum+=sell(((PRICES.gems||{})[st.gems[a][i]])??PRICES.gem)}}));
  const lines=FIN_KEYS.filter(k=>g[k]).map(k=>[`${g[k].c} × ${PRICES.finishes[k].label}${k==='iced'?' ('+PRICES.diamonds[st.dia].label.toLowerCase()+', '+((PRICES.settings[st.setting]||{}).label||'Pavé').toLowerCase()+' set)':''}`,g[k].q?'Quoted':g[k].s]);
- if(gems){lines.push([`${gems} × Gem accent`,gems*sell(PRICES.gem)]);sum+=gems*sell(PRICES.gem)}
+ if(gems){lines.push([`${gems} × Gem accent`,gemSum]);sum+=gemSum}
  if(fangs){lines.push([`${fangs} × Fang shape`,fangs*sell(PRICES.fang)]);sum+=fangs*sell(PRICES.fang)}
  if(n){lines.push(['Mold kit',sell(PRICES.mold)]);sum+=sell(PRICES.mold);if(st.rush){lines.push(['Rush order',sell(PRICES.rush)]);sum+=sell(PRICES.rush)}if(st.custom)lines.push(['Custom design','Quoted'])}
  return {n,sum,lines,gems,quoted,iced:!!g.iced,top:st.top.filter(Boolean).length,bot:st.bottom.filter(Boolean).length}}
@@ -1411,7 +1409,7 @@ function parseIdea(txt){const t=' '+txt.toLowerCase()+' ',has=r=>r.test(t);const
  if(A.metal==='k10'){if(has(/rose|pink gold/))A.color='rose';else if(has(/white gold|white/))A.color='white';else if(has(/yellow/))A.color='yellow'}
  if(has(/moissanite/))A.dia='moissanite';else if(has(/\blab\b|lab.?grown/))A.dia='labvvs';else if(has(/vvs/))A.dia='vvs';else if(has(/\bvs\b/))A.dia='vs';else if(has(/\bsi\b/))A.dia='si';
  if(A.style==='iced'&&has(/moissanite|lab|vvs|\bvs\b|\bsi\b|natural/))got.push('stones');
- const g=has(/rub(y|ies)|\bred\b/)?'ruby':has(/sapphire|\bblue\b/)?'sapphire':has(/emerald|green/)?'emerald':has(/opal/)?'opal':(has(/\bpink\b/)&&!has(/pink gold/))?'pink':'none';if(g!=='none'){A.gem=g;got.push('gem')}
+ const g=has(/solitaire|single diamond|diamond accent/)?'diamond':has(/moissanite accent|moissanite solitaire/)?'moissanite':has(/rub(y|ies)|\bred\b/)?'ruby':has(/sapphire|\bblue\b/)?'sapphire':has(/emerald|green/)?'emerald':has(/opal/)?'opal':(has(/\bpink\b/)&&!has(/pink gold/))?'pink':'none';if(g!=='none'){A.gem=g;got.push('gem')}
  if(has(/fang|vampire/)){A.fangs=true;got.push('fangs')}
  if(has(/letter|name|initial|heart|snake|butterfly|cross|logo|word|star|dollar|\$|engrav|custom/)){A.custom=true;got.push('custom details')}
  if(has(/rush|asap|urgent|quick|fast|soon/)){A.rush=true;got.push('rush')}

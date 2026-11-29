@@ -18,7 +18,7 @@ Return ONLY a JSON object, no prose, matching exactly:
 }
 Values for "top"/"bottom": null (tooth not covered) | "polished" (smooth shiny metal) | "cut" (diamond-cut: grooved, faceted or patterned metal) | "dust" (diamond-dust: finely textured glittery metal, no stones) | "open" (metal frame/outline with the natural tooth showing in the middle) | "iced" (tooth fully covered in set stones).
 "setting" (how the stones on iced teeth are set): "pave" (small round stones packed close, tiny beads) | "micro" (micro-pave, very small stones) | "invisible" (square stones edge to edge, no metal visible) | "bezel" (each stone in its own metal rim) | "halfbezel" (rim on two sides) | "flush" (few stones sunk level into polished metal) | "prong" (round stones held by visible claws) | "sharedprong" (stones sharing claws, little metal) | "galaxy" (mixed big and small stones) | "honeycomb" (hexagon cells with metal walls) | "zigzag" (baguettes in chevron rows).
-Values for "gems": null | "ruby" (red) | "sapphire" (blue) | "emerald" (green) | "pink" (pink/purple) | "opal" (white/iridescent/multicolour). Use a gem only for a distinct coloured stone set into a tooth, not for clear diamonds.
+Values for "gems": null | "ruby" (red) | "sapphire" (blue) | "emerald" (green) | "pink" (pink/purple) | "opal" (white/iridescent/multicolour) | "diamond" (one larger clear stone set as an accent, e.g. a solitaire on a plain tooth) | "moissanite" (same, if the customer says moissanite). Use a gem only for a single accent stone set into a tooth, not for the many small stones of an iced tooth.
 Rules:
 - Grills usually cover 6 or 8 teeth per arch; map what you see to the 8 slots, centred. If 10 are visible ignore the outermost.
 - A tooth that is mostly stones with a small metal edge is "iced". A colour-stone-heavy tooth is "iced" plus a gem.
@@ -28,7 +28,7 @@ Rules:
 - Use the customer's text when it is more specific than the photo (e.g. stone grade, metal). If there is only text, build the design from the text.
 - If something is not visible, choose the most likely value and lower "confidence".`;
 
-const ALLOWED = { fin:[null,'polished','cut','open','iced','dust'], gem:[null,'ruby','sapphire','emerald','pink','opal'] };
+const ALLOWED = { fin:[null,'polished','cut','open','iced','dust'], gem:[null,'ruby','sapphire','emerald','pink','opal','diamond','moissanite'] };
 function clean(d){
   const arr=(a,ok)=>Array.from({length:8},(_,i)=>ok.includes(a&&a[i]!==undefined?a[i]:null)?(a?a[i]:null):null);
   return {
